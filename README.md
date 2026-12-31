@@ -1,23 +1,14 @@
 <p>
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/hero-phone.svg">
-  <img src="assets/hero.svg" width="100%" alt="Tan Matalon. Full-stack products and the machine learning inside them.">
+  <source media="(max-width: 600px)" srcset="assets/profile-phone.svg">
+  <img src="assets/profile.svg" width="100%" alt="Tan Matalon. Full-stack products and the machine learning inside them. CS and AI at Northeastern, graduating May 2028. Recent work: MedLink, shipment delay ranking, finance AI assistant, tire pressure app and RNA binding prediction, followed by skills. Full text below.">
 </picture>
 </p>
-
-Computer science student at Northeastern, AI concentration, graduating May 2028. [LinkedIn](https://www.linkedin.com/in/tanmatalon/)
-
-<p>
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/work-phone.svg">
-  <img src="assets/work.svg" width="100%" alt="Recent work: MedLink, shipment delay ranking, finance AI assistant, tire pressure app and RNA binding prediction, followed by skills. Full text below.">
-</picture>
-</p>
-
-Most of this code is private because it belongs to the organizations I built it for. I'm happy to talk through any of it.
 
 <details>
 <summary>Text version</summary>
+
+Computer science student at Northeastern, AI concentration, graduating May 2028.
 
 **MedLink**, [Envision MedTech](https://envisionmedtech.org), Aug – Dec 2026. Matches donated medical equipment with hospitals, for about 60 health organizations in 18 countries. Embedding search narrows the inventory, then an LLM ranks and explains each match. React, TypeScript, PostgreSQL.
 
@@ -34,5 +25,7 @@ Most of this code is private because it belongs to the organizations I built it 
 **Web, mobile and cloud:** React, Node.js, PostgreSQL, SwiftUI, Azure, GitHub Actions
 
 **ML and data:** PyTorch, XGBoost, scikit-learn, pandas, NumPy, LLM agents, embeddings
+
+Most of this code is private because it belongs to the organizations I built it for. I'm happy to talk through any of it.
 
 </details>

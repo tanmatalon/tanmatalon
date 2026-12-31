@@ -15,6 +15,8 @@ OUT = HERE.parent
 WHITE, SOFT, GREY, LINE, BG = "#ffffff", "#c4c4c4", "#8c8c8c", "#2a2a2a", "#000000"
 
 TAGLINE = ["Full-stack products", "and the machine learning inside them."]
+SCHOOL = "CS and AI at Northeastern, graduating May 2028"
+NOTE = "Most of this code is private because it belongs to the organizations I built it for. I'm happy to talk through any of it."
 WORK = [
     ("MedLink", "Envision MedTech, Aug – Dec 2026",
      "Matches donated medical equipment with hospitals. Embedding search narrows the inventory, then an LLM ranks and explains each match.",
@@ -101,25 +103,26 @@ MOTION = ("<style>.r{animation:s 7s ease-in-out infinite}@keyframes s{50%{opacit
           "@media(prefers-reduced-motion:reduce){.r{animation:none}}</style>")
 
 
-def hero():
-    b = [surface(760, 185, 36, 260)]
-    b += [LIGHT.draw("Tan Matalon", 50, 132, 104, WHITE, -0.045)]
-    b += [REG.draw(t, 56, 190 + i * 36, 28, SOFT, -0.01) for i, t in enumerate(TAGLINE)]
-    save("hero.svg", 1200, 480, b, MOTION)
-    b = [surface(360, 270, 26, 230)]
-    b += [LIGHT.draw("Tan Matalon", 32, 112, 88, WHITE, -0.045)]
-    b += [REG.draw(t, 36, 168 + i * 36, 27, SOFT, -0.01) for i, t in enumerate(TAGLINE)]
-    save("hero-phone.svg", 600, 540, b, MOTION)
+def header(phone):
+    """Returns the header shapes and its height."""
+    if phone:
+        b, x, y, name, tag, h = [surface(430, 222, 20, 84)], 36, 80, 52, 25, 350
+    else:
+        b, x, y, name, tag, h = [surface(1010, 68, 20, 118)], 56, 100, 60, 24, 282
+    b += [LIGHT.draw("Tan Matalon", x - 2, y, name, WHITE, -0.04)]
+    b += [REG.draw(t, x, y + 46 + k * 33, tag, SOFT, -0.01) for k, t in enumerate(TAGLINE)]
+    b += [REG.draw(SCHOOL, x, y + 122, 23 if phone else 20, GREY)]
+    return b, h
 
 
 def fit(s, size, width):
     return min(size, size * width / LIGHT.width(s, size, -0.03))
 
 
-def work():
-    b, y = [], 0
+def profile():
+    b, y = header(phone=False)
     for name, meta, desc, stack, fig, label in WORK:
-        b += [rule(56, 1144, y + 1) if y else "", REG.draw(name, 55, y + 62, 34, WHITE, -0.02)]
+        b += [rule(56, 1144, y + 1), REG.draw(name, 55, y + 62, 34, WHITE, -0.02)]
         b += [REG.draw(meta, 56, y + 98, 20, GREY)]
         lines = REG.wrap(desc, 22, 370)
         b += [REG.draw(t, 500, y + 57 + i * 31, 22, SOFT) for i, t in enumerate(lines)]
@@ -133,11 +136,13 @@ def work():
     for (title, lines), x in zip(SKILLS, (56, 420, 812)):
         b += [REG.draw(title, x, y + 58, 20, GREY)]
         b += [REG.draw(t, x, y + 98 + i * 33, 23, WHITE) for i, t in enumerate(lines)]
-    save("work.svg", 1200, y + 212, b)
+    y += 206
+    b += [rule(56, 1144, y), REG.draw(NOTE, 56, y + 46, 19, GREY)]
+    save("profile.svg", 1200, y + 80, b, MOTION)
 
-    b, y = [], 0
+    b, y = header(phone=True)
     for name, meta, desc, stack, fig, label in WORK:
-        b += [rule(36, 564, y + 1) if y else "", REG.draw(name, 35, y + 64, 38, WHITE, -0.02)]
+        b += [rule(36, 564, y + 1), REG.draw(name, 35, y + 64, 38, WHITE, -0.02)]
         b += [REG.draw(meta, 36, y + 102, 23, GREY)]
         lines = REG.wrap(desc, 26, 528)
         b += [REG.draw(t, 36, y + 154 + i * 36, 26, SOFT) for i, t in enumerate(lines)]
@@ -150,8 +155,10 @@ def work():
         body = REG.wrap(" ".join(lines), 27, 528)
         b += [REG.draw(t, 36, y + 94 + i * 37, 27, WHITE) for i, t in enumerate(body)]
         y += 94 + len(body) * 37 + 8
-    save("work-phone.svg", 600, y + 12, b)
+    b += [rule(36, 564, y + 1)]
+    note = REG.wrap(NOTE, 23, 528)
+    b += [REG.draw(t, 36, y + 50 + i * 32, 23, GREY) for i, t in enumerate(note)]
+    save("profile-phone.svg", 600, y + 50 + len(note) * 32 + 10, b, MOTION)
 
 
-hero()
-work()
+profile()
