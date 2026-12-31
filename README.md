@@ -1,7 +1,9 @@
 <p>
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/profile-phone.svg">
-  <img src="assets/profile.svg" width="100%" alt="Tan Matalon. Full-stack products and the machine learning inside them. CS and AI at Northeastern, graduating May 2028. Recent work: MedLink, shipment delay ranking, finance AI assistant, tire pressure app and RNA binding prediction, followed by skills. Full text below.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/profile-light-phone.svg">
+  <source media="(max-width: 600px)" srcset="assets/profile-dark-phone.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg">
+  <img src="assets/profile-dark.svg" width="100%" alt="Tan Matalon. Full-stack products and the machine learning inside them. CS and AI at Northeastern, graduating May 2028. Recent work: MedLink, shipment delay ranking, finance AI assistant, tire pressure app and RNA binding prediction, followed by skills. Full text below.">
 </picture>
 </p>
 

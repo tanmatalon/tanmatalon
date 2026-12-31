@@ -12,7 +12,10 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = Path(__file__).parent
 OUT = HERE.parent
-WHITE, SOFT, GREY, LINE, BG = "#ffffff", "#c4c4c4", "#8c8c8c", "#2a2a2a", "#000000"
+THEMES = {
+    "dark": ("#ffffff", "#c4c4c4", "#969696", "#2a2a2a", "#000000"),
+    "light": ("#111111", "#3d3d3d", "#666666", "#d9d9d9", "#ffffff"),
+}
 
 TAGLINE = ["Full-stack products", "and the machine learning inside them."]
 SCHOOL = "CS and AI at Northeastern, graduating May 2028"
@@ -69,7 +72,7 @@ class Face:
         return lines
 
 
-LIGHT, REG, MONO = Face("Geist.ttf", 300), Face("Geist.ttf", 400), Face("GeistMono.ttf", 400)
+LIGHT, REG, MONO = Face("MonaSans.ttf", 300), Face("MonaSans.ttf", 400), Face("GeistMono.ttf", 400)
 
 
 def save(name, w, h, body, style=""):
@@ -96,7 +99,7 @@ def surface(cx, horizon, spread, depth):
             if o > 0.03:
                 dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{3.1 / z ** .6:.1f}" opacity="{min(o, 1):.2f}"/>')
         rows.append(f'<g class="r" style="animation-delay:-{r * .28:.2f}s">{"".join(dots)}</g>')
-    return f'<g fill="{WHITE}">{"".join(rows)}</g>'
+    return f'<g fill="{INK}">{"".join(rows)}</g>'
 
 
 MOTION = ("<style>.r{animation:s 7s ease-in-out infinite}@keyframes s{50%{opacity:.45}}"
@@ -109,7 +112,7 @@ def header(phone):
         b, x, y, name, tag, h = [surface(430, 222, 20, 84)], 36, 80, 52, 25, 350
     else:
         b, x, y, name, tag, h = [surface(1010, 68, 20, 118)], 56, 100, 60, 24, 282
-    b += [LIGHT.draw("Tan Matalon", x - 2, y, name, WHITE, -0.04)]
+    b += [LIGHT.draw("Tan Matalon", x - 2, y, name, INK, -0.04)]
     b += [REG.draw(t, x, y + 46 + k * 33, tag, SOFT, -0.01) for k, t in enumerate(TAGLINE)]
     b += [REG.draw(SCHOOL, x, y + 122, 23 if phone else 20, GREY)]
     return b, h
@@ -119,14 +122,14 @@ def fit(s, size, width):
     return min(size, size * width / LIGHT.width(s, size, -0.03))
 
 
-def profile():
+def profile(theme):
     b, y = header(phone=False)
     for name, meta, desc, stack, fig, label in WORK:
-        b += [rule(56, 1144, y + 1), REG.draw(name, 55, y + 62, 34, WHITE, -0.02)]
+        b += [rule(56, 1144, y + 1), REG.draw(name, 55, y + 62, 34, INK, -0.02)]
         b += [REG.draw(meta, 56, y + 98, 20, GREY)]
         lines = REG.wrap(desc, 22, 370)
         b += [REG.draw(t, 500, y + 57 + i * 31, 22, SOFT) for i, t in enumerate(lines)]
-        b += [LIGHT.draw(fig, 918, y + 74, fit(fig, 58, 222), WHITE, -0.03)]
+        b += [LIGHT.draw(fig, 918, y + 74, fit(fig, 58, 222), INK, -0.03)]
         labels = REG.wrap(label, 20, 224)
         b += [REG.draw(t, 920, y + 108 + i * 27, 20, GREY) for i, t in enumerate(labels)]
         bottom = max(y + 57 + len(lines) * 31, y + 108 + len(labels) * 27, y + 140)
@@ -135,30 +138,32 @@ def profile():
     b += [rule(56, 1144, y + 1)]
     for (title, lines), x in zip(SKILLS, (56, 420, 812)):
         b += [REG.draw(title, x, y + 58, 20, GREY)]
-        b += [REG.draw(t, x, y + 98 + i * 33, 23, WHITE) for i, t in enumerate(lines)]
+        b += [REG.draw(t, x, y + 98 + i * 33, 23, INK) for i, t in enumerate(lines)]
     y += 206
     b += [rule(56, 1144, y), REG.draw(NOTE, 56, y + 46, 19, GREY)]
-    save("profile.svg", 1200, y + 80, b, MOTION)
+    save(f"profile-{theme}.svg", 1200, y + 80, b, MOTION)
 
     b, y = header(phone=True)
     for name, meta, desc, stack, fig, label in WORK:
-        b += [rule(36, 564, y + 1), REG.draw(name, 35, y + 64, 38, WHITE, -0.02)]
+        b += [rule(36, 564, y + 1), REG.draw(name, 35, y + 64, 38, INK, -0.02)]
         b += [REG.draw(meta, 36, y + 102, 23, GREY)]
         lines = REG.wrap(desc, 26, 528)
         b += [REG.draw(t, 36, y + 154 + i * 36, 26, SOFT) for i, t in enumerate(lines)]
         y += 154 + len(lines) * 36 + 44
-        b += [LIGHT.draw(fig, 34, y, 64, WHITE, -0.03), REG.draw(label, 36, y + 38, 23, GREY)]
+        b += [LIGHT.draw(fig, 34, y, 64, INK, -0.03), REG.draw(label, 36, y + 38, 23, GREY)]
         b += [MONO.draw(stack, 36, y + 84, 20, GREY)]
         y += 128
     for title, lines in SKILLS:
         b += [rule(36, 564, y + 1), REG.draw(title, 36, y + 52, 23, GREY)]
         body = REG.wrap(" ".join(lines), 27, 528)
-        b += [REG.draw(t, 36, y + 94 + i * 37, 27, WHITE) for i, t in enumerate(body)]
+        b += [REG.draw(t, 36, y + 94 + i * 37, 27, INK) for i, t in enumerate(body)]
         y += 94 + len(body) * 37 + 8
     b += [rule(36, 564, y + 1)]
     note = REG.wrap(NOTE, 23, 528)
     b += [REG.draw(t, 36, y + 50 + i * 32, 23, GREY) for i, t in enumerate(note)]
-    save("profile-phone.svg", 600, y + 50 + len(note) * 32 + 10, b, MOTION)
+    save(f"profile-{theme}-phone.svg", 600, y + 50 + len(note) * 32 + 10, b, MOTION)
 
 
-profile()
+for theme, colors in THEMES.items():
+    INK, SOFT, GREY, LINE, BG = colors
+    profile(theme)
